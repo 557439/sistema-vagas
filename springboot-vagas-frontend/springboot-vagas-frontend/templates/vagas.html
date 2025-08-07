@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Vagas</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>Lista de Vagas</h1>
+    <ul id="vaga-list"></ul>
+
+    <script>
+        fetch('/vagas-db.json')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('vaga-list');
+                data.forEach(vaga => {
+                    const item = document.createElement('li');
+                    item.textContent = vaga.titulo + " - " + vaga.local;
+                    list.appendChild(item);
+                });
+            });
+    </script>
+</body>
+</html>
